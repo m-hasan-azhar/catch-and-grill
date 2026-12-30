@@ -1,6 +1,6 @@
 # Catch & Grill
 
-Catch & Grill is a seafood ordering web application built for a Web Engineering assignment. The project uses one React + Vite frontend and an Express backend. MySQL and the application features will be added in later milestones.
+Catch & Grill is a seafood ordering web application built for a Web Engineering assignment. The project uses one React + Vite frontend, an Express backend, and a MySQL database.
 
 ## Requirements
 
@@ -16,6 +16,7 @@ Catch-Grill/
 ├── server/              # Express backend
 │   ├── index.js
 │   └── .env.example
+├── database.sql         # Creates foodhub tables and inserts the starter menu
 ├── package.json         # Frontend and root convenience scripts
 └── README.md
 ```
@@ -34,7 +35,17 @@ Install the backend dependencies:
 npm --prefix server install
 ```
 
-To change the backend port, copy `server/.env.example` to `server/.env` and edit `PORT`. The default port is 5000. Do not commit `.env` files.
+Copy `server/.env.example` to `server/.env` and set `DB_USER` and `DB_PASSWORD` to your local MySQL account. The template also has the default local host, port, and `foodhub` database name. The backend port defaults to 5000. Do not commit `.env` files.
+
+## Initialize the database
+
+Run this from Command Prompt at the project root, replacing `YOUR_MYSQL_USER` with a MySQL account allowed to create databases and tables. MySQL will prompt for the password:
+
+```cmd
+mysql --host=localhost --port=3306 --user=YOUR_MYSQL_USER --password < database.sql
+```
+
+The script creates the `foodhub` database, its `dishes`, `orders`, and `order_items` tables, and eight starter menu dishes. It can be run again without duplicating the starter dishes.
 
 ## Run the applications
 
