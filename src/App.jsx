@@ -1,5 +1,7 @@
+import Home from './pages/Home.jsx'
+
 function App() {
-  return <div>My React App</div>;
+  return <Home />
 }
 
-export default App;
+export default App
