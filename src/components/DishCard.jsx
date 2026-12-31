@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { dishImages } from '../assets/images/dishImages.js'
-
-function formatRupees(amount) {
-  return new Intl.NumberFormat('en-PK', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Number(amount))
-}
+import { useCart } from '../context/CartContext.jsx'
+import { formatRupees } from '../utils/formatRupees.js'
 
 function DishArtwork({ category }) {
   const slug = category.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -12,8 +10,11 @@ function DishArtwork({ category }) {
 
 function DishCard({ dish, index }) {
   const [imageFailed, setImageFailed] = useState(false)
+  const { addDish, isDishInCart } = useCart()
+  const isAdded = isDishInCart(dish.id)
   const imageUrl = dishImages[dish.name] || dish.imageUrl || dish.image_url
-  return <article className={`dish-card${dish.isAvailable ? '' : ' dish-card-sold-out'}`}><div className="dish-card-media">{imageUrl && !imageFailed ? <img className="dish-photo" src={imageUrl} alt={dish.name} loading="lazy" onError={() => setImageFailed(true)} /> : <DishArtwork category={dish.category} />}<span className="dish-number">{String(index + 1).padStart(2, '0')}</span>{!dish.isAvailable && <span className="sold-out-label">SOLD OUT</span>}</div><div className="dish-card-content"><div className="dish-card-kicker"><span>{dish.category}</span><span className="dish-card-dot" /><span>{dish.isAvailable ? 'Fresh today' : 'Back soon'}</span></div><h3>{dish.name}</h3><p>{dish.description || 'A Catch & Grill favourite, made fresh for you.'}</p><div className="dish-card-footer"><span className="dish-price"><small>Rs.</small> {formatRupees(dish.price)}</span><span className={`availability${dish.isAvailable ? '' : ' unavailable'}`}><i /> {dish.isAvailable ? 'Available' : 'Sold out'}</span></div></div></article>
+
+  return <article className={`dish-card${dish.isAvailable ? '' : ' dish-card-sold-out'}`}><div className="dish-card-media">{imageUrl && !imageFailed ? <img className="dish-photo" src={imageUrl} alt={dish.name} loading="lazy" onError={() => setImageFailed(true)} /> : <DishArtwork category={dish.category} />}<span className="dish-number">{String(index + 1).padStart(2, '0')}</span>{!dish.isAvailable && <span className="sold-out-label">SOLD OUT</span>}</div><div className="dish-card-content"><div className="dish-card-kicker"><span>{dish.category}</span><span className="dish-card-dot" /><span>{dish.isAvailable ? 'Fresh today' : 'Back soon'}</span></div><h3>{dish.name}</h3><p>{dish.description || 'A Catch & Grill favourite, made fresh for you.'}</p><div className="dish-card-footer"><span className="dish-price"><small>Rs.</small> {formatRupees(dish.price)}</span><span className={`availability${dish.isAvailable ? '' : ' unavailable'}`}><i /> {dish.isAvailable ? 'Available' : 'Sold out'}</span></div><button className={`add-to-order${isAdded ? ' added' : ''}`} type="button" disabled={!dish.isAvailable || isAdded} onClick={() => addDish(dish)}>{isAdded ? 'Added to your order' : dish.isAvailable ? 'Add to order' : 'Sold out'}</button></div></article>
 }
 
 export default DishCard

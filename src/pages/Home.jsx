@@ -4,6 +4,7 @@ import CategoryFilter from '../components/CategoryFilter.jsx'
 import MenuGrid from '../components/MenuGrid.jsx'
 import Loading from '../components/Loading.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import CartPanel from '../components/CartPanel.jsx'
 import { getMenu } from '../services/menuService.js'
 
 const ALL_CATEGORIES = 'All dishes'
@@ -30,6 +31,7 @@ function SiteFooter() {
 }
 
 function Home() {
+  const [isCartOpen, setIsCartOpen] = useState(false)
   const [dishes, setDishes] = useState([])
   const [loadState, setLoadState] = useState('loading')
   const [errorMessage, setErrorMessage] = useState('')
@@ -62,7 +64,7 @@ function Home() {
   const categories = useMemo(() => [{ name: ALL_CATEGORIES, count: dishes.length }, ...CATEGORIES.map((name) => ({ name, count: dishes.filter((dish) => dish.category === name).length }))], [dishes])
   const visibleDishes = selectedCategory === ALL_CATEGORIES ? dishes : dishes.filter((dish) => dish.category === selectedCategory)
 
-  return <><Header /><main><div className="page-shell"><Hero dishCount={dishes.length} categoryCount={CATEGORIES.length} /><section className="menu-section" id="menu" aria-labelledby="menu-title"><MenuHeading dishCount={dishes.length} /><div className="menu-tools"><CategoryFilter categories={categories} selectedCategory={selectedCategory} onSelect={setSelectedCategory} /><span className="menu-count">{visibleDishes.length} {visibleDishes.length === 1 ? 'dish' : 'dishes'}</span></div>{loadState === 'loading' && <Loading />}{loadState === 'error' && <ErrorMessage message={errorMessage} onRetry={retryMenu} />}{loadState === 'ready' && dishes.length === 0 && <EmptyState />}{loadState === 'ready' && dishes.length > 0 && visibleDishes.length === 0 && <EmptyState filtered onShowAll={() => setSelectedCategory(ALL_CATEGORIES)} />}{loadState === 'ready' && visibleDishes.length > 0 && <MenuGrid dishes={visibleDishes} />}</section></div></main><SiteFooter /></>
+  return <><Header onCartClick={() => setIsCartOpen(true)} /><main><div className="page-shell"><Hero dishCount={dishes.length} categoryCount={CATEGORIES.length} /><section className="menu-section" id="menu" aria-labelledby="menu-title"><MenuHeading dishCount={dishes.length} /><div className="menu-tools"><CategoryFilter categories={categories} selectedCategory={selectedCategory} onSelect={setSelectedCategory} /><span className="menu-count">{visibleDishes.length} {visibleDishes.length === 1 ? 'dish' : 'dishes'}</span></div>{loadState === 'loading' && <Loading />}{loadState === 'error' && <ErrorMessage message={errorMessage} onRetry={retryMenu} />}{loadState === 'ready' && dishes.length === 0 && <EmptyState />}{loadState === 'ready' && dishes.length > 0 && visibleDishes.length === 0 && <EmptyState filtered onShowAll={() => setSelectedCategory(ALL_CATEGORIES)} />}{loadState === 'ready' && visibleDishes.length > 0 && <MenuGrid dishes={visibleDishes} />}</section></div></main><SiteFooter /><CartPanel isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} /></>
 }
 
 export default Home
