@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS orders (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   customer_name VARCHAR(120) NOT NULL,
   total DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+  status ENUM('pending', 'delivered') NOT NULL DEFAULT 'pending',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   CONSTRAINT chk_orders_total_nonnegative CHECK (total >= 0)
