@@ -67,7 +67,7 @@ Place-order request example:
 
 ```json
 {
-  "customerName": "Ayesha Khan",
+  "customerName": "Hasan Azhar",
   "items": [
     { "dishId": 1, "quantity": 2 },
     { "dishId": 4, "quantity": 1 }
